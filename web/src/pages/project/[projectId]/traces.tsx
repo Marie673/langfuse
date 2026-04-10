@@ -121,7 +121,14 @@ export default function Traces() {
             },
       }}
     >
-      {isBetaEnabled ? (
+      {isInitializing ? (
+        <>
+          {/* Wait for the beta flag before mounting either table. Otherwise the
+              legacy table can briefly mount, restore a v3 saved view, and
+              promote its viewId into the URL before the correct mode
+              resolves. */}
+        </>
+      ) : isBetaEnabled ? (
         <ObservationsEventsTable
           projectId={projectId}
           viewPersistenceKey={viewPersistenceKey}
